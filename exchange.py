@@ -143,11 +143,13 @@ class Market:
         if c["segfault"]:
             for s in SYMS:
                 move[s] -= 0.006 * c["segfault"]
-            ev("crash", f"SEGFAULT x{c['segfault']}: market core dumped")
+            if c["segfault"] >= 2:
+                ev("crash", f"SEGFAULT x{c['segfault']}: market core dumped")
         if c["midnight"]:
             for s in SYMS:
                 move[s] *= 1 + 0.2 * min(c["midnight"], 3)
-            ev("info", f"MIDNIGHT x{c['midnight']}: after-hours volatility amplified")
+            if c["midnight"] >= 3:
+                ev("info", f"MIDNIGHT x{c['midnight']}: after-hours volatility amplified")
         halted = c["wifi"] >= 3
         if halted:
             move = {s: 0.0 for s in SYMS}
