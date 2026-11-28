@@ -9,7 +9,8 @@
 ## How to run it
 
 ```
-cd submissions/rbadiadka7
+git clone https://github.com/RBadiadka7/whack-exchange.git
+cd whack-exchange
 python3 exchange.py
 ```
 
@@ -50,6 +51,20 @@ There is **no other randomness in this program**. No `random`, no seeds, nothing
 5. **Macro shocks:** each `segfault` core-dumps the whole market, `midnight` boosts after-hours volatility, 3+ `wifi`s **halt trading** (big red screen), a single-word tick is a **liquidity crisis**, and 95+ words is a **WHACK bubble**.
 6. **Duck Capital LP**, a quant fund with a very simple strategy: sell everything, then go all in on the ticker `whack()` mentioned most. Its performance chart is the most honest thing in finance.
 7. **The newswire** writes headlines from all of the above, plus an "analyst note" that is just the first words of `whack()`. It reads exactly like real analyst notes.
+
+## What I built
+
+I built this solo in one hour at the **One Hour Hack** during **WHACK 26**, the annual Warwick 24-hour hackathon. The prompt was *"most creative use of the `whack()` function"*. Every entrant got the same function, which writes 1–100 random words from a fixed list of 42. `whack.py` is the organisers' function, unmodified. Everything else is mine.
+
+It has **zero dependencies**: just Python 3.9+, nothing to install.
+
+- **`exchange.py`**: the market engine and a web server, written in plain Python using only the standard library (`http.server`, `threading`).
+- **`terminal.html`**: a hand-written HTML/JS trading terminal that polls the server each tick and draws the tickers, charts, newswire and trade tape.
+- **The core idea:** `whack()` is the *only* source of randomness. Prices react to how often a stock's words were mentioned *compared with what you'd expect by chance* for that tick's volume, not to raw counts. So a 100-word tick doesn't lift every stock, and the market stays balanced.
+
+Built with Claude Code as a pair programmer: I came up with the concept and the market mechanics, and directed the design.
+
+**What I'd build next:** saving market history between runs, so crashes are remembered, and a multiplayer mode where people trade against Duck Capital LP live.
 
 ## Screenshot
 
