@@ -1,7 +1,5 @@
 # THE WHACK EXCHANGE 📈🦆
 
-**By:** Rithvik Badiadka (Discord: rbadiadka7)
-
 **Pitch:** A live stock market where `whack()` is the **only source of truth**. Every tick it calls `whack()`, and the words it writes decide everything that happens: sponsor stocks go up when they get mentioned, word pairs trigger corporate scandals, `segfault` crashes the market, and a quant hedge fund confidently goes all in on whatever `whack()` said most. (It is not going well for the fund.)
 
 ![demo](demo.gif)
